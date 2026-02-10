@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم أصالة الشام - Asala Al-Sham</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #d35400;
+            --primary-dark: #a04000;
+            --secondary: #1a252f;
+            --accent: #f39c12;
+            --bg-light: #fdfbf7;
+            --text-dark: #2c3e50;
+            --success: #27ae60;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* --- Login Section --- */
+        #login-section {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, var(--secondary) 0%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .animated-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/food.png');
+            opacity: 0.08;
+            animation: moveBg 30s linear infinite;
+        }
+
+        @keyframes moveBg {
+            0% { background-position: 0 0; }
+            100% { background-position: 200px 200px; }
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.97);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 90%;
+            max-width: 420px;
+            z-index: 2;
+            border-top: 5px solid var(--primary);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .login-logo i {
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .login-card h1 {
+            color: var(--secondary);
+            font-weight: 900;
+            margin-bottom: 5px;
+        }
+
+        .welcome-msg {
+            font-size: 1.1em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 50px 15px 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            outline: none;
+            transition: 0.3s;
+            font-size: 1em;
+            background: #f9f9f9;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 10px rgba(211, 84, 0, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: 0.3s;
+            width: 100%;
+            box-shadow: 0 5px 15px rgba(211, 84, 0, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(211, 84, 0, 0.4);
+        }
+
+        /* --- Main App --- */
+        #main-app {
+            display: none;
+            padding-bottom: 80px;
+        }
+
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .creative-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon-container {
+            background: var(--primary);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            transform: rotate(-5deg);
+            box-shadow: 3px 3px 0px var(--accent);
+        }
+        .logo-icon-container i {
+            font-size: 1.8em;
+            color: white;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-main {
+            font-size: 1.4em;
+            font-weight: 900;
+            color: white;
+            line-height: 1;
+        }
+        .logo-sub {
+            font-size: 0.8em;
+            color: var(--accent);
+            letter-spacing: 1px;
+        }
+
+        .cart-icon-wrap {
+            position: relative;
+            cursor: pointer;
+            background: rgba(255,255,255,0.1);
+            padding: 10px;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+        .cart-icon-wrap:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.1);
+        }
+        .cart-icon {
+            font-size: 1.4em;
+            color: white;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--primary);
+            color: white;
+            font-size: 0.8em;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .search-bar input {
+            padding-right: 50px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+
+        .categories-sticky-container {
+            position: sticky;
+            top: 135px;
+            z-index: 999;
+            background: var(--bg-light);
+            padding: 10px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .categories-nav {
+            display: flex;
+            overflow-x: auto;
+            padding: 5px 15px;
+            gap: 12px;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        
+        .categories-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .cat-btn {
+            background: white;
+            border: 2px solid #eee;
+            padding: 10px 20px;
+            border-radius: 25px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .cat-btn i {
+            color: var(--primary);
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(211, 84, 0, 0.2);
+        }
+        .cat-btn.active i, .cat-btn:hover i {
+            color: white;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 20px;
+            padding: 25px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.07);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: pointer;
+            border-bottom: 4px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(211, 84, 0, 0.15);
+            border-bottom-color: var(--primary);
+        }
+
+        .img-container {
+            height: 140px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-img {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        .p-details {
+            padding: 15px;
+            position: relative;
+        }
+
+        .p-cat-badge {
+            font-size: 0.7em;
+            color: #888;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .p-title {
+            font-size: 1em;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            line-height: 1.3;
+            height: 38px;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .p-price {
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.2em;
+        }
+        
+        .currency {
+            font-size: 0.8em;
+            font-weight: normal;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(211, 84, 0, 0.2);
+        }
+        
+        .add-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 15px rgba(211, 84, 0, 0.3);
+        }
+
+        /* --- Modals --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            border-radius: 25px;
+            padding: 25px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: slideUpBig 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        @keyframes slideUpBig {
+            from { transform: translateY(100px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: #999;
+            transition: 0.3s;
+            background: #f5f5f5;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .close-modal:hover {
+            color: var(--primary);
+            background: #eee;
+            transform: rotate(90deg);
+        }
+
+        .modal-img-container {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .modal-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .ingredient-box {
+            background: #fef6e9;
+            padding: 15px;
+            border-radius: 15px;
+            border-right: 4px solid var(--primary);
+            margin: 15px 0;
+            text-align: right;
+        }
+        .ingredient-box h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f5f5f5;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .qty-btn {
+            background: white;
+            border: 1px solid #ddd;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--secondary);
+            transition: 0.2s;
+        }
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .checkout-form label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .payment-methods {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .p-method {
+            flex: 1;
+            border: 2px solid #eee;
+            padding: 15px 10px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: #fdfbf7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .p-method i {
+            font-size: 1.5em;
+            color: #999;
+        }
+
+        .p-method.selected {
+            border-color: var(--primary);
+            background: #fef6e9;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(211, 84, 0, 0.1);
+        }
+        .p-method.selected i {
+            color: var(--primary);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="login-section">
+        <div class="animated-bg"></div>
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="fas fa-utensils"></i>
+            </div>
+            <h1>أصالة الشام</h1>
+            <p style="letter-spacing: 2px; font-size: 0.9em; color: var(--primary); margin-bottom: 20px;">ASALA AL-SHAM</p>
+            <p class="welcome-msg">مرحباً بك! سجل دخولك لتجربة الطعم الدمشقي الأصيل.</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="username" placeholder="اسم المستخدم" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" placeholder="كلمة المرور" required>
+                </div>
+                <button type="submit" class="btn">تسجيل الدخول <i class="fas fa-arrow-left" style="margin-right: 10px;"></i></button>
+            </form>
+            <div id="login-error" style="color: #e74c3c; margin-top: 15px; display: none; font-weight: bold;"><i class="fas fa-exclamation-circle"></i> بيانات الدخول غير صحيحة</div>
+        </div>
+    </section>
+
+    <section id="main-app">
+        <header>
+            <div class="header-top">
+                <div class="creative-logo">
+                    <div class="logo-icon-container">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-main">أصالة الشام</span>
+                        <span class="logo-sub">المذاق السوري الأصلي</span>
+                    </div>
+                </div>
+                
+                <div class="cart-icon-wrap" onclick="openCart()">
+                    <i class="fas fa-shopping-bag cart-icon"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: 15px;">
+                <h3 style="font-weight: 500;">أهلاً بك يا <span id="user-display" style="color: var(--accent); font-weight: 900;"></span> 👋</h3>
+                <p style="font-size: 0.9em; opacity: 0.9;">إيه طلبك النهارده؟ كله موجود وكله طازة!</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="ابحث في المنيو (مثال: شاورما، كبة...)" onkeyup="filterMenu()">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="categories-sticky-container" id="categories-sticky-container">
+            <nav class="categories-nav" id="categories-container">
+                </nav>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            </div>
+    </section>
+
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('product-modal')">&times;</span>
+            <div class="modal-img-container">
+                <img id="modal-img" src="" alt="">
+            </div>
+            <div style="padding: 0 10px;">
+                <h2 id="modal-title" style="color: var(--secondary); font-size: 1.6em; margin-bottom: 10px;"></h2>
+                <h3 id="modal-price" style="color: var(--primary); font-size: 1.4em; font-weight: 900;"></h3>
+                
+                <div class="ingredient-box">
+                    <h4><i class="fas fa-list-ul"></i> المكونات والوصف:</h4>
+                    <p id="modal-desc" style="color: #555; line-height: 1.7;"></p>
+                </div>
+
+                <button class="btn" onclick="addToCartFromModal()" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <i class="fas fa-cart-plus fa-lg"></i> أضف إلى السلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('cart-modal')">&times;</span>
+            <h2 style="color: var(--secondary); margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                <i class="fas fa-shopping-cart" style="color: var(--primary);"></i> سلة طلباتك
+            </h2>
+            
+            <div id="cart-items-container" style="max-height: 400px; overflow-y: auto; padding-left: 10px;">
+                </div>
+
+            <div style="margin-top: 25px; background: #f9f9f9; padding: 20px; border-radius: 15px;">
+                <div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 1.3em; color: var(--secondary); margin-bottom: 20px;">
+                    <span>إجمالي الطلب:</span>
+                    <span id="cart-total" style="color: var(--primary);">0 <span class="currency">ج.م</span></span>
+                </div>
+                <button class="btn" onclick="showCheckout()" style="background: var(--success);">تنفيذ الطلب (دليفري) <i class="fas fa-motorcycle"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('checkout-modal')">&times;</span>
+            <h2 style="color: var(--secondary); text-align: center; margin-bottom: 25px;">
+                <i class="fas fa-map-marker-alt" style="color: var(--primary);"></i> تأكيد العنوان والدفع
+            </h2>
+            
+            <div style="background: #fef6e9; padding: 15px; border-radius: 12px; margin-bottom: 20px; font-size: 0.9em;">
+                <strong><i class="fas fa-receipt"></i> ملخص طلبك:</strong>
+                <p id="order-summary" style="color: #555; margin-top: 5px; line-height: 1.5;"></p>
+            </div>
+
+            <form class="checkout-form" onsubmit="processOrder(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="الاسم بالكامل" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" placeholder="رقم الموبايل" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-home"></i>
+                    <input type="text" placeholder="العنوان بالتفصيل (المنطقة، الشارع، رقم العقار)" required>
+                </div>
+                
+                <label>طريقة الدفع المفضلة:</label>
+                <div class="payment-methods">
+                    <div class="p-method selected" onclick="selectPayment(this)">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <span>كاش عند الاستلام</span>
+                    </div>
+                    <div class="p-method" onclick="selectPayment(this)">
+                        <i class="fab fa-cc-visa"></i>
+                        <span>فيزا / ماستركارد</span>
+                    </div>
+                    <div class="p-method" onclick="selectPayment(this)">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>محفظة إلكترونية</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn" style="background: var(--success);">تأكيد الطلب الآن <i class="fas fa-check-circle"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- Database ---
+        const menuItems = [
+            // === الشاورما والسندوتشات السوري ===
+            { id: 101, name: "سندوتش شاورما فراخ", cat: "الشاورما", price: 65, desc: "سيخ شاورما الدجاج المتبل بخلطتنا السرية، في عيش صاج مع الثومية والمخلل.", img: "https://images.unsplash.com/photo-1644365319888-c80d1e57c844?w=600" },
+            { id: 102, name: "سندوتش شاورما لحمة", cat: "الشاورما", price: 75, desc: "شاورما لحم بلدي صافي، بقدونس، بصل بالسماق، طماطم، وصوص الطحينة.", img: "https://images.unsplash.com/photo-1626804475297-411d863b67ab?w=600" },
+            { id: 103, name: "سندوتش شاورما ميكس", cat: "الشاورما", price: 80, desc: "مزيج رائع من شاورما اللحم والفراخ مع ميكس الصوصات.", img: "https://images.unsplash.com/photo-1529042410759-befb1204b468?w=600" },
+            { id: 104, name: "صاروخ شاورما (فراخ/لحمة)", cat: "الشاورما", price: 95, desc: "سندوتش حجم عملاق مليان شاورما وإضافات جبنة موزاريلا.", img: "https://images.unsplash.com/photo-1561651823-346f2d805546?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hhd2FybWF8ZW58MHx8MHx8fDA%3D" },
+            { id: 105, name: "شاورما دبل", cat: "الشاورما", price: 110, desc: "ضعف كمية الحشو لعشاق الشاورما.", img: "https://images.unsplash.com/photo-1644365319888-c80d1e57c844?w=600" },
+            { id: 106, name: "شاورما عربي", cat: "الشاورما", price: 85, desc: "سندوتش شاورما مقطع قطع صغيرة في طبق.", img: "https://images.unsplash.com/photo-1662116812847-c9343be3324c?w=600" },
+
+            // === الوجبات والفتات ===
+            { id: 201, name: "وجبة عربي شاورما فراخ", cat: "وجبات وفتات", price: 130, desc: "سندوتش مقطع، بطاطس محمرة، ثومية، مخلل، كول سلو.", img: "https://images.unsplash.com/photo-1662116812847-c9343be3324c?w=600" },
+            { id: 202, name: "وجبة عربي شاورما لحمة", cat: "وجبات وفتات", price: 150, desc: "سندوتش لحم مقطع، بطاطس، طحينة، مخلل، سلطة.", img: "https://images.unsplash.com/photo-1561651823-346f2d805546?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c2hhd2FybWF8ZW58MHx8MHx8fDA%3D" },
+            { id: 203, name: "فتة شاورما فراخ", cat: "وجبات وفتات", price: 120, desc: "طبقات من الأرز البسمتي، العيش المحمص، شاورما الفراخ، وصوص الثومية.", img: "https://images.unsplash.com/photo-1564844536304-8561301637a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNoYXdhcm1hJTIwcGxhdGV8ZW58MHx8MHx8fDA%3D" },
+            { id: 204, name: "فتة شاورما لحمة", cat: "وجبات وفتات", price: 140, desc: "أرز، عيش محمص، شاورما لحم، صوص الزبادي والطحينة.", img: "https://images.unsplash.com/photo-1564844536304-8561301637a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNoYXdhcm1hJTIwcGxhdGV8ZW58MHx8MHx8fDA%3D" },
+            { id: 205, name: "فتة كريسبي", cat: "وجبات وفتات", price: 125, desc: "قطع دجاج مقرمشة مع الأرز والعيش والصوصات.", img: "https://images.unsplash.com/photo-1564844536304-8561301637a0?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNoYXdhcm1hJTIwcGxhdGV8ZW58MHx8MHx8fDA%3D" },
+
+            // === البطاطس والريزو ===
+            { id: 301, name: "سندوتش بطاطس سوري", cat: "البطاطس والريزو", price: 35, desc: "بطاطس فارم فريتس مقرمشة، ثومية، مخلل، كاتشب في عيش سوري.", img: "https://images.unsplash.com/photo-1600493190617-c43116970392?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGZyZW5jaCUyMGZyaWVzJTIwc2FuZHdpY2h8ZW58MHx8MHx8fDA%3D" },
+            { id: 302, name: "سندوتش بطاطس شيدر", cat: "البطاطس والريزو", price: 45, desc: "بطاطس سوري غرقانة بصوص الجبنة الشيدر السايحة.", img: "https://images.unsplash.com/photo-1573551466769-96249500460a?w=600" },
+            { id: 303, name: "سندوتش بطاطس حار (سبايسي)", cat: "البطاطس والريزو", price: 40, desc: "بطاطس مع هالبينو وصوص حار جداً.", img: "https://images.unsplash.com/photo-1600493190617-c43116970392?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGZyZW5jaCUyMGZyaWVzJTIwc2FuZHdpY2h8ZW58MHx8MHx8fDA%3D" },
+            { id: 304, name: "سندوتش بطاطس رومي", cat: "البطاطس والريزو", price: 42, desc: "بطاطس مع شرائح الجبنة الرومي المذابة.", img: "https://images.unsplash.com/photo-1600493190617-c43116970392?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGZyZW5jaCUyMGZyaWVzJTIwc2FuZHdpY2h8ZW58MHx8MHx8fDA%3D" },
+            { id: 305, name: "فتة ريزو كرسبي", cat: "البطاطس والريزو", price: 110, desc: "أرز ريزو مبهر، قطع دجاج استربس مقرمشة، صوص الريزو والباربيكيو.", img: "https://images.unsplash.com/photo-1606850777289-f9a277325438?w=600" },
+            { id: 306, name: "فتة ريزو سوبر كرنشي بالشيدر", cat: "البطاطس والريزو", price: 130, desc: "أرز ريزو، قطع كرسبي حارة، صوص شيدر غزير.", img: "https://images.unsplash.com/photo-1606850777289-f9a277325438?w=600" },
+            { id: 307, name: "فتة ريزو مكس (كرسبي + شاورما)", cat: "البطاطس والريزو", price: 145, desc: "قنبلة الطعم: أرز ريزو مع ميكس استربس وشاورما فراخ وصوصات.", img: "https://images.unsplash.com/photo-1606850777289-f9a277325438?w=600" },
+
+            // === المشويات والأطباق الرئيسية ===
+            { id: 401, name: "كباب حلبي", cat: "المشويات والرئيسية", price: 220, desc: "كباب لحم ضاني مفروم ومتبل على الطريقة الحلبية العريقة، مشوي على الفحم.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" },
+            { id: 402, name: "شيش طاووق", cat: "المشويات والرئيسية", price: 180, desc: "قطع صدور دجاج متبلة بالزبادي والبهارات الشامية، مشوية مع الخضار.", img: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600" },
+            { id: 403, name: "كفتة مشوية", cat: "المشويات والرئيسية", price: 190, desc: "أصابع الكفتة البلدي المشوية على الفحم.", img: "https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=600" },
+            { id: 404, name: "أوصال لحم", cat: "المشويات والرئيسية", price: 240, desc: "قطع لحم بتلو طرية مشوية.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" },
+            { id: 405, name: "ريش ضاني", cat: "المشويات والرئيسية", price: 280, desc: "ريش ضاني ممتازة مشوية على الفحم.", img: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600" },
+            { id: 406, name: "مشاوي مشكلة (فردي)", cat: "المشويات والرئيسية", price: 260, desc: "ميكس كباب، كفتة، شيش طاووق.", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600" },
+            { id: 407, name: "مقلوبة (لحم/فراخ)", cat: "المشويات والرئيسية", price: 210, desc: "الطبقة الشهيرة: أرز، باذنجان مقلي، زهرة، واللحم أو الدجاج والمكسرات.", img: "https://images.unsplash.com/photo-1644365319888-c80d1e57c844?w=600" },
+            { id: 408, name: "محشي كوسة وباذنجان", cat: "المشويات والرئيسية", price: 160, desc: "تشكيلة محاشي شامية بالخلطة المميزة.", img: "https://images.unsplash.com/photo-1644365319888-c80d1e57c844?w=600" },
+            { id: 409, name: "كبة بالصينية", cat: "المشويات والرئيسية", price: 190, desc: "صينية كبة بالفرن محشية لحم مفروم وصنوبر.", img: "https://images.unsplash.com/photo-1579631542720-3a87824fff86?w=600" },
+
+             // === سندوتشات ومناقيش ===
+            { id: 501, name: "مناقيش زعتر", cat: "مناقيش وسندوتشات", price: 35, desc: "عجينة طازجة مغطاة بالزعتر الحلبي وزيت الزيتون البكر.", img: "https://images.unsplash.com/photo-1600336153113-d65c823d3473?w=600" },
+            { id: 502, name: "مناقيش جبنة عكاوي", cat: "مناقيش وسندوتشات", price: 50, desc: "منقوشة غرقانة جبنة عكاوي وموزاريلا سايحة.", img: "https://images.unsplash.com/photo-1600336153113-d65c823d3473?w=600" },
+            { id: 503, name: "مناقيش لحمة بعجين", cat: "مناقيش وسندوتشات", price: 55, desc: "اللحم المفروم المتبل مع الخضار على العجين الرقيق.", img: "https://images.unsplash.com/photo-1600336153113-d65c823d3473?w=600" },
+            { id: 504, name: "سندوتش فلافل سوري", cat: "مناقيش وسندوتشات", price: 30, desc: "فلافل سخنة، طحينة، سلطة، مخلل لفت، نعناع.", img: "https://images.unsplash.com/photo-1595786721528-7657d4469852?w=600" },
+            { id: 505, name: "سندوتش سجق حلبي", cat: "مناقيش وسندوتشات", price: 60, desc: "سجق بلدي متبل بخلطة حلبية خاصة.", img: "https://images.unsplash.com/photo-1595786721528-7657d4469852?w=600" },
+            { id: 506, name: "سندوتش جبنة حلوم مشوية", cat: "مناقيش وسندوتشات", price: 55, desc: "شرائح جبنة حلوم مشوية، طماطم، خيار، زيتون.", img: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=600" },
+
+            // === المقبلات والكبة ===
+            { id: 601, name: "حمص بيروتي", cat: "مقبلات وكبة", price: 45, desc: "حمص بالطحينة ناعم جداً مع زيت الزيتون والكمون.", img: "https://images.unsplash.com/photo-1529312266912-b33cf6227e2f?w=600" },
+            { id: 602, name: "حمص باللحمة والصنوبر", cat: "مقبلات وكبة", price: 85, desc: "طبق حمص فاخر مغطى بقطع اللحم المحمرة والصنوبر.", img: "https://images.unsplash.com/photo-1630401337352-29c60051f351?w=600" },
+            { id: 603, name: "متبل باذنجان", cat: "مقبلات وكبة", price: 50, desc: "باذنجان مشوي مهروس مع الطحينة والزبادي.", img: "https://images.unsplash.com/photo-1601000938259-9e92002320b2?w=600" },
+            { id: 604, name: "بابا غنوج", cat: "مقبلات وكبة", price: 50, desc: "باذنجان مشوي مع الخضار وزيت الزيتون ودبس الرمان.", img: "https://images.unsplash.com/photo-1601000938259-9e92002320b2?w=600" },
+            { id: 605, name: "فتوش", cat: "مقبلات وكبة", price: 55, desc: "سلطة الخضار المشكلة مع العيش المقلي ودبس الرمان والسماق.", img: "https://images.unsplash.com/photo-1578794056718-0004843049b3?w=600" },
+            { id: 606, name: "تبولة", cat: "مقبلات وكبة", price: 55, desc: "البقدونس المفروم ناعم، برغل، طماطم، بصل، زيت وليمون.", img: "https://images.unsplash.com/photo-1529312266912-b33cf6227e2f?w=600" },
+            { id: 607, name: "محمرة حلبية (سبايسي)", cat: "مقبلات وكبة", price: 60, desc: "معجون الفلفل الأحمر والجوز، حار ولذيذ.", img: "https://images.unsplash.com/photo-1592011522234-8f9113783d7c?w=600" },
+            { id: 608, name: "ورق عنب بالزيت (يبرق)", cat: "مقبلات وكبة", price: 65, desc: "ورق عنب بارد محشي أرز وخضار بدبس الرمان.", img: "https://images.unsplash.com/photo-1644365319888-c80d1e57c844?w=600" },
+            { id: 609, name: "كبة مقلية (4 قطع)", cat: "مقبلات وكبة", price: 70, desc: "أقراص الكبة الشامية المقرمشة المحشية باللحم والمكسرات.", img: "https://images.unsplash.com/photo-1626075253896-15087309990e?w=600" },
+            { id: 610, name: "كبة مشوية (قطعتين)", cat: "مقبلات وكبة", price: 80, desc: "كبة مشوية على الفحم محشية شحمة وجوز.", img: "https://images.unsplash.com/photo-1626075253896-15087309990e?w=600" },
+            { id: 611, name: "كبة لبنية", cat: "مقبلات وكبة", price: 120, desc: "كبة مطبوخة في صوص الزبادي الساخن (شاكرية).", img: "https://images.unsplash.com/photo-1626075253896-15087309990e?w=600" },
+            { id: 612, name: "بطاطس محمرة (باكيت)", cat: "مقبلات وكبة", price: 30, desc: "بطاطس فارم فريتس مقرمشة.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" },
+            { id: 613, name: "بطاطس حرة", cat: "مقبلات وكبة", price: 40, desc: "مكعبات بطاطس مقلية مع الكزبرة والثوم والشطة.", img: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=600" },
+
+            // === الشوربات ===
+            { id: 701, name: "شوربة عدس", cat: "الشوربات", price: 35, desc: "شوربة العدس الأصفر الساخنة مع الكمون والعيش المحمص.", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" },
+            { id: 702, name: "شوربة لسان عصفور", cat: "الشوربات", price: 30, desc: "شوربة دجاج بلسان العصفور.", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" },
+            { id: 703, name: "شوربة كبة", cat: "الشوربات", price: 50, desc: "شوربة ساخنة تحتوي على قطع كبة صغيرة.", img: "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600" },
+
+            // === الحلويات السورية ===
+            { id: 801, name: "كنافة نابلسية", cat: "الحلويات", price: 85, desc: "الكنافة الأصلية بالجبنة النابلسية السايحة والشربات الساخن والفستق.", img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?w=600" },
+            { id: 802, name: "بقلاوة مشكلة (طبق)", cat: "الحلويات", price: 110, desc: "تشكيلة فاخرة من البقلاوة السورية بالمكسرات.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600" },
+            { id: 803, name: "معمول (فستق/تمر)", cat: "الحلويات", price: 75, desc: "كعك العيد الشامي الفاخر.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600" },
+            { id: 804, name: "نمورة (هريسة)", cat: "الحلويات", price: 50, desc: "هريسة السميد المشبعة بالشربات واللوز.", img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?w=600" },
+            { id: 805, name: "غريبة شامية", cat: "الحلويات", price: 60, desc: "حلوى ناعمة جداً تذوب في الفم.", img: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?w=600" },
+            { id: 806, name: "عوامة (زلابية)", cat: "الحلويات", price: 45, desc: "كرات العجين المقلية المقرمشة في الشربات.", img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?w=600" },
+            { id: 807, name: "آيس كريم عربي (بوظة)", cat: "الحلويات", price: 70, desc: "بوظة عربية بالمستكة والفستق الحلبي.", img: "https://images.unsplash.com/photo-1576618148400-f54bed99fcf8?w=600" },
+
+            // === المشروبات الشامية والباردة ===
+            { id: 901, name: "تمر هندي (طبيعي)", cat: "المشروبات", price: 40, desc: "مشروب التمر الهندي المنعش المحضر يومياً.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { id: 902, name: "عرق سوس", cat: "المشروبات", price: 35, desc: "مشروب العرق سوس التقليدي.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { id: 903, name: "جلاب", cat: "المشروبات", price: 45, desc: "مشروب الجلاب بالدبس والزبيب والصنوبر.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { id: 904, name: "ليمون بالنعناع (فريش)", cat: "المشروبات", price: 40, desc: "عصير ليمون طازج مضروب مع أوراق النعناع والثلج.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { id: 905, name: "عصير مانجا", cat: "المشروبات", price: 50, desc: "مانجو طبيعي.", img: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" },
+            { id: 906, name: "بيبسي / كوكاكولا (كانز)", cat: "المشروبات", price: 25, desc: "مشروب غازي بارد.", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600" },
+            { id: 907, name: "مياه معدنية صغيرة", cat: "المشروبات", price: 15, desc: "زجاجة مياه.", img: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=600" }
+        ];
+
+        let cart = [];
+        let tempProduct = null;
+
+        // --- Login Logic (Modified) ---
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // هنا التعديل: بناخد القيمة ونشيل المسافات ونحولها لحروف صغيرة
+            const user = document.getElementById('username').value.trim().toLowerCase(); 
+            const pass = document.getElementById('password').value.trim();
+            
+            const errorMsg = document.getElementById('login-error');
+            const loginCard = document.querySelector('.login-card');
+
+            if(user === 'admin' && pass === '12345') {
+                document.getElementById('login-section').style.display = 'none';
+                document.getElementById('main-app').style.display = 'block';
+                document.getElementById('user-display').innerText = user;
+                initApp();
+                window.scrollTo(0, 0);
+            } else {
+                errorMsg.style.display = 'block';
+                loginCard.style.animation = 'none';
+                loginCard.offsetHeight; /* trigger reflow */
+                loginCard.style.animation = 'shake 0.5s';
+            }
+        });
+
+        // --- Init App ---
+        function initApp() {
+            renderCategories();
+            renderMenu('الكل');
+        }
+
+        function renderCategories() {
+            const orderedCats = [
+                "الكل",
+                "الشاورما",
+                "البطاطس والريزو",
+                "وجبات وفتات",
+                "المشويات والرئيسية",
+                "مقبلات وكبة",
+                "مناقيش وسندوتشات",
+                "الحلويات",
+                "الشوربات",
+                "المشروبات"
+            ];
+
+            const container = document.getElementById('categories-container');
+            container.innerHTML = ''; 
+            
+            orderedCats.forEach((cat, index) => {
+                let icon;
+                switch(cat) {
+                    case 'الكل': icon = 'fa-th-large'; break;
+                    case 'الشاورما': icon = 'fa-layer-group'; break;
+                    case 'البطاطس والريزو': icon = 'fa-french-fries'; break; 
+                    case 'وجبات وفتات': icon = 'fa-drumstick-bite'; break;
+                    case 'المشويات والرئيسية': icon = 'fa-fire'; break;
+                    case 'مقبلات وكبة': icon = 'fa-lemon'; break;
+                    case 'مناقيش وسندوتشات': icon = 'fa-pizza-slice'; break;
+                    case 'الحلويات': icon = 'fa-birthday-cake'; break;
+                    case 'الشوربات': icon = 'fa-mug-hot'; break;
+                    case 'المشروبات': icon = 'fa-glass-cheers'; break;
+                    default: icon = 'fa-utensils';
+                }
+
+                const btn = document.createElement('button');
+                btn.className = `cat-btn ${index === 0 ? 'active' : ''}`;
+                btn.innerHTML = `<i class="fas ${icon}"></i> ${cat}`;
+                btn.onclick = () => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderMenu(cat);
+                    document.getElementById('categories-sticky-container').scrollIntoView({ behavior: 'smooth' });
+                };
+                container.appendChild(btn);
+            });
+        }
+
+        function renderMenu(category) {
+            const container = document.getElementById('menu-container');
+            container.innerHTML = '';
+            
+            const items = category === 'الكل' 
+                ? menuItems 
+                : menuItems.filter(item => item.cat === category);
+
+            if(items.length === 0) {
+                container.innerHTML = '<p style="text-align:center; width:100%; padding:20px;">لا توجد عناصر في هذا القسم حالياً.</p>';
+                return;
+            }
+
+            items.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.05}s both`;
+                
+                card.innerHTML = `
+                    <div class="img-container">
+                        <img src="${item.img}" class="product-img" alt="${item.name}" loading="lazy">
+                    </div>
+                    <div class="p-details">
+                        <span class="p-cat-badge">${item.cat}</span>
+                        <div class="p-title">${item.name}</div>
+                        <div class="p-footer">
+                            <div class="p-price">${item.price} <span class="currency">ج.م</span></div>
+                            <button class="add-btn" onclick="quickAdd(${item.id}, event)">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                card.addEventListener('click', (e) => {
+                    if (!e.target.closest('.add-btn')) {
+                        openProductModal(item);
+                    }
+                });
+                container.appendChild(card);
+            });
+        }
+
+        function filterMenu() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach(card => {
+                const title = card.querySelector('.p-title').innerText.toLowerCase();
+                if(title.includes(query)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+             document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        }
+
+        // --- Modals & Cart ---
+        function openProductModal(item) {
+            tempProduct = item;
+            document.getElementById('modal-img').src = item.img;
+            document.getElementById('modal-title').innerText = item.name;
+            document.getElementById('modal-desc').innerText = item.desc;
+            document.getElementById('modal-price').innerHTML = `${item.price} <span class="currency">ج.م</span>`;
+            document.getElementById('product-modal').style.display = 'flex';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function quickAdd(id, event) {
+            event.stopPropagation();
+            const item = menuItems.find(i => i.id === id);
+            addToCart(item);
+            const btn = event.currentTarget;
+            btn.innerHTML = '<i class="fas fa-check"></i>';
+            setTimeout(() => { btn.innerHTML = '<i class="fas fa-plus"></i>'; }, 1000);
+        }
+
+        function addToCartFromModal() {
+            if(tempProduct) {
+                addToCart(tempProduct);
+                closeModal('product-modal');
+            }
+        }
+
+        function addToCart(item) {
+            const existing = cart.find(c => c.id === item.id);
+            if(existing) {
+                existing.qty++;
+            } else {
+                cart.push({...item, qty: 1});
+            }
+            updateCartUI();
+            const cartIcon = document.querySelector('.cart-icon-wrap');
+            cartIcon.style.animation = 'none';
+            cartIcon.offsetHeight; 
+            cartIcon.style.animation = 'shake 0.5s';
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+            
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+            let total = 0;
+
+            if(cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; color:#999; padding:20px;">سلتك فارغة حالياً 😔</p>';
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.qty;
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <div>
+                            <strong>${item.name}</strong>
+                            <div style="font-size:0.9em; color:var(--primary);">${item.price} ج.م</div>
+                        </div>
+                        <div class="qty-controls">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                            <i class="fas fa-trash-alt" style="color:#e74c3c; cursor:pointer; margin-right:10px; font-size:0.9em;" onclick="removeFromCart(${item.id})"></i>
+                        </div>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+            document.getElementById('cart-total').innerHTML = `${total} <span class="currency">ج.م</span>`;
+        }
+
+        function changeQty(id, change) {
+            const item = cart.find(c => c.id === id);
+            if(item) {
+                item.qty += change;
+                if(item.qty <= 0) removeFromCart(id);
+                else updateCartUI();
+            }
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            updateCartUI();
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').style.display = 'flex';
+            updateCartUI(); 
+        }
+
+        // --- Checkout ---
+        function showCheckout() {
+            if(cart.length === 0) {
+                alert('أضف بعض الأكلات اللذيذة للسلة أولاً! 😋');
+                return;
+            }
+            closeModal('cart-modal');
+            
+            const summary = cart.map(i => `• ${i.name} (عدد ${i.qty})`).join('<br>');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('order-summary').innerHTML = `${summary}<br><strong>الإجمالي: ${total} ج.م</strong>`;
+            
+            document.getElementById('checkout-modal').style.display = 'flex';
+        }
+
+        function selectPayment(element) {
+            document.querySelectorAll('.p-method').forEach(el => el.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        function processOrder(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري إرسال الطلب...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('🎉 تم استلام طلبك بنجاح!\nسيتم التواصل معك قريباً لتأكيد الدليفري.\nشكراً لاختيارك أصالة الشام.');
+                cart = [];
+                updateCartUI();
+                closeModal('checkout-modal');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 2500);
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
